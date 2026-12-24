@@ -1,5 +1,5 @@
 import * as AlertDialogPrimitive from "@radix-ui/react-alert-dialog";
-import { type ComponentPropsWithoutRef, type ElementRef, forwardRef } from "react";
+import { type ComponentPropsWithoutRef, type ElementRef, type JSX, forwardRef } from "react";
 
 import { cn } from "@/lib/cn";
 
@@ -11,7 +11,7 @@ export const AlertDialogTrigger = AlertDialogPrimitive.Trigger;
 
 //
 
-type AlertDialogPortalProps = AlertDialogPrimitive.DialogPortalProps;
+type AlertDialogPortalProps = AlertDialogPrimitive.AlertDialogPortalProps;
 
 export function AlertDialogPortal(props: AlertDialogPortalProps): JSX.Element {
 	const { children, ...rest } = props;
@@ -167,7 +167,7 @@ export const AlertDialogAction = forwardRef<AlertDialogActionElement, AlertDialo
 			<AlertDialogPrimitive.Action
 				ref={forwardedRef}
 				className={cn(
-					"inline-flex h-10 items-center justify-center rounded-md bg-neutral-900 py-2 px-4 text-sm font-semibold text-white transition-colors hover:bg-neutral-700 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200 dark:focus:ring-neutral-400 dark:focus:ring-offset-neutral-900",
+					"inline-flex h-10 items-center justify-center rounded-md bg-neutral-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-neutral-700 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200 dark:focus:ring-neutral-400 dark:focus:ring-offset-neutral-900",
 					className,
 				)}
 				{...rest}
@@ -191,7 +191,7 @@ export const AlertDialogCancel = forwardRef<AlertDialogCancelElement, AlertDialo
 			<AlertDialogPrimitive.Cancel
 				ref={forwardedRef}
 				className={cn(
-					"mt-2 inline-flex h-10 items-center justify-center rounded-md border border-neutral-200 bg-transparent py-2 px-4 text-sm font-semibold text-neutral-900 transition-colors hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-700 dark:focus:ring-neutral-400 dark:focus:ring-offset-neutral-900 sm:mt-0",
+					"mt-2 inline-flex h-10 items-center justify-center rounded-md border border-neutral-200 bg-transparent px-4 py-2 text-sm font-semibold text-neutral-900 transition-colors hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-700 dark:focus:ring-neutral-400 dark:focus:ring-offset-neutral-900 sm:mt-0",
 					className,
 				)}
 				{...rest}

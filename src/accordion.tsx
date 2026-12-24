@@ -1,6 +1,6 @@
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { ChevronDownIcon } from "lucide-react";
-import { type ComponentPropsWithoutRef, type ElementRef, forwardRef } from "react";
+import { type ComponentPropsWithoutRef, type ElementRef, type JSX, forwardRef } from "react";
 
 import { cn } from "@/lib/cn";
 
@@ -72,12 +72,12 @@ export const AccordionContent = forwardRef<AccordionContentElement, AccordionCon
 			<AccordionPrimitive.Content
 				ref={forwardedRef}
 				className={cn(
-					"overflow-hidden text-sm transition-all data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up",
+					"overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down",
 					className,
 				)}
 				{...rest}
 			>
-				<div className="pt-0 pb-4">{children}</div>
+				<div className="pb-4 pt-0">{children}</div>
 			</AccordionPrimitive.Content>
 		);
 	},

@@ -1,8 +1,6 @@
 /** @typedef {import('tailwindcss').Config} TailwindConfig */
 
-// @ts-expect-error Missing module declaration.
 const animatePlugin = require("tailwindcss-animate");
-const lineClampPlugin = require("@tailwindcss/line-clamp");
 const colors = require("tailwindcss/colors");
 
 const neutral = { 0: colors.white, ...colors.slate, 1000: colors.black };
@@ -20,7 +18,7 @@ const config = {
 		textOpacity: false,
 	},
 	darkMode: ["class", '[data-color-scheme="dark"]'],
-	plugins: [animatePlugin, lineClampPlugin],
+	plugins: [animatePlugin],
 	theme: {
 		extend: {
 			colors: {

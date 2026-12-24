@@ -13,7 +13,7 @@ import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import {
 	type ComponentPropsWithoutRef,
 	type ElementRef,
-	type ElementType,
+	type JSX,
 	type ReactNode,
 	forwardRef,
 	Fragment,
@@ -26,31 +26,41 @@ const __scopeComboBox = { __scopeComboBox: [] };
 
 //
 
+type ComboBoxValue<
+	TValue,
+	TNullable extends boolean | undefined,
+	TMultiple extends boolean | undefined,
+> = TMultiple extends true ? Array<TValue> : TNullable extends true ? TValue | null : TValue;
+
 type ComboBoxProps<
 	TValue,
 	TNullable extends boolean | undefined,
 	TMultiple extends boolean | undefined,
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	TTag extends ElementType<any>,
-> = Omit<ComboboxProps<TValue, TNullable, TMultiple, TTag>, "onChange"> & {
+> = Omit<ComboboxProps<TValue, TMultiple>, "children" | "nullable" | "onChange"> & {
 	children: ReactNode;
-	onValueChange: ComboboxProps<TValue, TNullable, TMultiple, TTag>["onChange"];
+	/** Allow clearing the value by clearing the text input. */
+	nullable?: TNullable;
+	onValueChange: (value: ComboBoxValue<TValue, TNullable, TMultiple>) => void;
 };
 
 export function ComboBox<
 	TValue,
-	TNullable extends boolean | undefined,
-	TMultiple extends boolean | undefined,
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	TTag extends ElementType<any>,
->(props: ComboBoxProps<TValue, TNullable, TMultiple, TTag>): JSX.Element {
-	const { children, onValueChange, ...rest } = props;
+	TNullable extends boolean | undefined = undefined,
+	TMultiple extends boolean | undefined = undefined,
+>(props: ComboBoxProps<TValue, TNullable, TMultiple>): JSX.Element {
+	const { children, nullable, onValueChange, ...rest } = props;
 
 	const popperScope = usePopperScope(__scopeComboBox);
 
+	/** Since v2, `headlessui` always emits `null` when the text input is cleared. */
+	function onChange(value: unknown) {
+		if (value === null && nullable !== true) return;
+		onValueChange(value as ComboBoxValue<TValue, TNullable, TMultiple>);
+	}
+
 	return (
 		<PopperPrimitive.Root {...popperScope}>
-			<Combobox {...rest} onChange={onValueChange}>
+			<Combobox {...(rest as ComboboxProps<TValue, TMultiple>)} onChange={onChange}>
 				{children}
 			</Combobox>
 		</PopperPrimitive.Root>
@@ -75,7 +85,7 @@ export const ComboBoxTrigger = forwardRef<ComboBoxTriggerElement, ComboBoxTrigge
 				<div
 					ref={forwardedRef}
 					className={cn(
-						"relative flex h-10 w-full items-center justify-between rounded-md border border-neutral-300 bg-transparent py-2 px-3 text-sm focus-within:outline-none focus-within:ring-2 focus-within:ring-neutral-400 focus-within:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-neutral-700 dark:text-neutral-50 dark:focus-within:ring-neutral-400 dark:focus-within:ring-offset-neutral-900",
+						"relative flex h-10 w-full items-center justify-between rounded-md border border-neutral-300 bg-transparent px-3 py-2 text-sm focus-within:outline-none focus-within:ring-2 focus-within:ring-neutral-400 focus-within:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-neutral-700 dark:text-neutral-50 dark:focus-within:ring-neutral-400 dark:focus-within:ring-offset-neutral-900",
 						className,
 					)}
 					{...rest}
@@ -138,7 +148,10 @@ ComboBoxButton.displayName = "ComboBoxButton";
 
 //
 
-type ComboBoxContentProps = Omit<ComboboxOptionsProps<"ul">, "as" | "children" | "unmount"> & {
+type ComboBoxContentProps = Omit<
+	ComboboxOptionsProps<"ul">,
+	"as" | "children" | "modal" | "unmount"
+> & {
 	children: ReactNode;
 };
 type ComboBoxContentElement = ElementRef<"ul">;
@@ -172,6 +185,9 @@ export const ComboBoxContent = forwardRef<ComboBoxContentElement, ComboBoxConten
 				}}
 			>
 				<Combobox.Options
+					as="ul"
+					/** Don't lock scrolling, and don't make the rest of the page inert. */
+					modal={false}
 					ref={forwardedRef}
 					className={cn(
 						"mt-1",
@@ -206,9 +222,10 @@ export const ComboBoxItem = forwardRef<ComboBoxItemElement, ComboBoxItemProps>(
 
 		return (
 			<Combobox.Option
+				as="li"
 				ref={forwardedRef}
 				className={cn(
-					"relative flex cursor-default select-none items-center rounded-sm py-1.5 pr-2 pl-8 text-sm font-medium outline-none focus:bg-neutral-100 data-[headlessui-state~=disabled]:pointer-events-none data-[headlessui-state~=active]:bg-neutral-100 data-[headlessui-state~=disabled]:opacity-50 dark:focus:bg-neutral-700 dark:data-[headlessui-state~=active]:bg-neutral-700",
+					"relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm font-medium outline-none focus:bg-neutral-100 data-[headlessui-state~=disabled]:pointer-events-none data-[headlessui-state~=active]:bg-neutral-100 data-[headlessui-state~=disabled]:opacity-50 dark:focus:bg-neutral-700 dark:data-[headlessui-state~=active]:bg-neutral-700",
 					className,
 				)}
 				{...rest}
@@ -267,7 +284,7 @@ export const ComboBoxLabel = forwardRef<ComboBoxLabelElement, ComboBoxLabelProps
 			<div
 				ref={forwardedRef}
 				className={cn(
-					"py-1.5 pr-2 pl-8 text-sm font-semibold text-neutral-900 dark:text-neutral-300",
+					"py-1.5 pl-8 pr-2 text-sm font-semibold text-neutral-900 dark:text-neutral-300",
 					className,
 				)}
 				{...rest}
@@ -293,7 +310,7 @@ export const ComboBoxEmpty = forwardRef<ComboBoxEmptyElement, ComboBoxEmptyProps
 			<div
 				ref={forwardedRef}
 				className={cn(
-					"relative flex cursor-default select-none items-center rounded-sm py-1.5 pr-2 pl-8 text-sm font-medium outline-none",
+					"relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm font-medium outline-none",
 					className,
 				)}
 				{...rest}

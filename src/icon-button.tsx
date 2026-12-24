@@ -1,4 +1,4 @@
-import { type ComponentPropsWithoutRef, type ElementRef, forwardRef } from "react";
+import { type ComponentPropsWithoutRef, type ElementRef, type JSX, forwardRef } from "react";
 
 import { Button } from "@/button";
 import { cn } from "@/lib/cn";

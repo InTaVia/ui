@@ -6,6 +6,8 @@
 		"exactOptionalPropertyTypes": false,
 		"incremental": false,
 		"jsx": "react-jsx",
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
 		"paths": {
 			"@/*": ["./src/*"],
 			"~/*": ["./*"]

@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
 	CloudIcon,
 	CreditCardIcon,
-	GithubIcon,
+	GlobeIcon,
 	KeyboardIcon,
 	LifeBuoyIcon,
 	LogOutIcon,
@@ -111,7 +111,7 @@ export const Default: Story = {
 					</DropdownMenuGroup>
 					<DropdownMenuSeparator />
 					<DropdownMenuItem>
-						<GithubIcon aria-hidden="true" className="mr-2 h-4 w-4" />
+						<GlobeIcon aria-hidden="true" className="mr-2 h-4 w-4" />
 						<span>GitHub</span>
 					</DropdownMenuItem>
 					<DropdownMenuItem>

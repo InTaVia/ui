@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 
 import { Button } from "@/button";
@@ -20,12 +20,10 @@ const meta = {
 
 export default meta;
 
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj;
 
 export const Default: Story = {
-	/* @ts-expect-error No idea, probably because of missing `headlessui` generics. */
-	args: {},
-	render(args) {
+	render() {
 		const people = [
 			"Durward Reynolds",
 			"Kenton Towne",
@@ -34,9 +32,9 @@ export const Default: Story = {
 			"Katelyn Rohan",
 		];
 
-		// eslint-disable-next-line react-hooks/rules-of-hooks, @typescript-eslint/no-non-null-assertion
+		// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
 		const [selectedPerson, setSelectedPerson] = useState(people[0]!);
-		// eslint-disable-next-line react-hooks/rules-of-hooks
+
 		const [searchTerm, setSearchTerm] = useState("");
 
 		const filteredPeople =
@@ -47,7 +45,7 @@ export const Default: Story = {
 				  });
 
 		return (
-			<ComboBox {...args} value={selectedPerson} onValueChange={setSelectedPerson}>
+			<ComboBox value={selectedPerson} onValueChange={setSelectedPerson}>
 				<ComboBoxTrigger className="w-[200px]">
 					<ComboBoxInput
 						onChange={(event) => {
@@ -72,9 +70,7 @@ export const Default: Story = {
 };
 
 export const DialogCombobox: Story = {
-	/* @ts-expect-error No idea, probably because of missing `headlessui` generics. */
-	args: {},
-	render(args) {
+	render() {
 		const people = [
 			"Durward Reynolds",
 			"Kenton Towne",
@@ -83,9 +79,9 @@ export const DialogCombobox: Story = {
 			"Katelyn Rohan",
 		];
 
-		// eslint-disable-next-line react-hooks/rules-of-hooks, @typescript-eslint/no-non-null-assertion
+		// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
 		const [selectedPerson, setSelectedPerson] = useState(people[0]!);
-		// eslint-disable-next-line react-hooks/rules-of-hooks
+
 		const [searchTerm, setSearchTerm] = useState("");
 
 		const filteredPeople =
@@ -101,7 +97,7 @@ export const DialogCombobox: Story = {
 					<Button>Click me</Button>
 				</DialogTrigger>
 				<DialogContent>
-					<ComboBox {...args} value={selectedPerson} onValueChange={setSelectedPerson}>
+					<ComboBox value={selectedPerson} onValueChange={setSelectedPerson}>
 						<ComboBoxTrigger className="w-[200px]">
 							<ComboBoxInput
 								onChange={(event) => {

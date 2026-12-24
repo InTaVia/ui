@@ -1,6 +1,6 @@
 import { type VariantProps, cva } from "class-variance-authority";
 import { type LucideProps, Loader2Icon } from "lucide-react";
-import { type ElementRef, type ReactNode, forwardRef } from "react";
+import { type ElementRef, type JSX, type ReactNode, forwardRef } from "react";
 
 import { cn } from "@/lib/cn";
 

@@ -142,9 +142,9 @@ function dispatch(action: Action) {
 	});
 }
 
-interface Toast extends Omit<ToasterToast, "id"> {}
+interface ToastOptions extends Omit<ToasterToast, "id"> {}
 
-export function toast(props: Toast) {
+export function toast(props: ToastOptions) {
 	const id = genId();
 
 	const update = (props: ToasterToast) => {

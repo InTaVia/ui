@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { Fragment } from "react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { type JSX, Fragment } from "react";
 
 import { Button } from "@/button";
 import { Toast, ToastAction } from "@/toast";

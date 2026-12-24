@@ -1,7 +1,7 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { type VariantProps, cva } from "class-variance-authority";
 import { XIcon } from "lucide-react";
-import { type ComponentPropsWithoutRef, type ElementRef, forwardRef } from "react";
+import { type ComponentPropsWithoutRef, type ElementRef, type JSX, forwardRef } from "react";
 
 import { cn } from "@/lib/cn";
 
@@ -24,10 +24,10 @@ const dialogVariants = cva(
 	{
 		variants: {
 			position: {
-				top: "w-full animate-in slide-in-from-top duration-300",
-				bottom: "w-full animate-in slide-in-from-bottom duration-300",
-				left: "h-full animate-in slide-in-from-left duration-300",
-				right: "h-full animate-in slide-in-from-right duration-300",
+				top: "w-full duration-300 animate-in slide-in-from-top",
+				bottom: "w-full duration-300 animate-in slide-in-from-bottom",
+				left: "h-full duration-300 animate-in slide-in-from-left",
+				right: "h-full duration-300 animate-in slide-in-from-right",
 			},
 			size: {
 				content: "",
@@ -149,7 +149,7 @@ export const SideDialogOverlay = forwardRef<SideDialogOverlayElement, SideDialog
 			<DialogPrimitive.Overlay
 				ref={forwardedRef}
 				className={cn(
-					"fixed inset-0 z-50 bg-black/50 backdrop-blur-sm transition-all duration-100 data-[state=closed]:animate-out data-[state=open]:fade-in data-[state=closed]:fade-out",
+					"fixed inset-0 z-50 bg-black/50 backdrop-blur-sm transition-all duration-100 data-[state=closed]:animate-out data-[state=closed]:fade-out data-[state=open]:fade-in",
 					className,
 				)}
 				{...rest}
@@ -179,7 +179,7 @@ export const SideDialogContent = forwardRef<SideDialogContentElement, SideDialog
 					{...rest}
 				>
 					{children}
-					<DialogPrimitive.Close className="absolute top-4 right-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-neutral-100 dark:focus:ring-neutral-400 dark:focus:ring-offset-neutral-900 dark:data-[state=open]:bg-neutral-800">
+					<DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-neutral-100 dark:focus:ring-neutral-400 dark:focus:ring-offset-neutral-900 dark:data-[state=open]:bg-neutral-800">
 						<XIcon aria-hidden="true" className="h-4 w-4" />
 						<span className="sr-only">Close</span>
 					</DialogPrimitive.Close>

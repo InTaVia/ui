@@ -1,6 +1,6 @@
 import * as SelectPrimitive from "@radix-ui/react-select";
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
-import { type ComponentPropsWithoutRef, type ElementRef, forwardRef } from "react";
+import { type ComponentPropsWithoutRef, type ElementRef, type JSX, forwardRef } from "react";
 
 import { cn } from "@/lib/cn";
 
@@ -27,7 +27,7 @@ export const SelectTrigger = forwardRef<SelectTriggerElement, SelectTriggerProps
 			<SelectPrimitive.Trigger
 				ref={forwardedRef}
 				className={cn(
-					"flex h-10 w-full items-center justify-between rounded-md border border-neutral-300 bg-transparent py-2 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[placeholder]:text-neutral-400 dark:border-neutral-700 dark:text-neutral-50 dark:focus:ring-neutral-400 dark:focus:ring-offset-neutral-900",
+					"flex h-10 w-full items-center justify-between rounded-md border border-neutral-300 bg-transparent px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-[placeholder]:text-neutral-400 dark:border-neutral-700 dark:text-neutral-50 dark:focus:ring-neutral-400 dark:focus:ring-offset-neutral-900",
 					className,
 				)}
 				{...rest}
@@ -90,7 +90,7 @@ export const SelectLabel = forwardRef<SelectLabelElement, SelectLabelProps>(func
 		<SelectPrimitive.Label
 			ref={forwardedRef}
 			className={cn(
-				"py-1.5 pr-2 pl-8 text-sm font-semibold text-neutral-900 dark:text-neutral-300",
+				"py-1.5 pl-8 pr-2 text-sm font-semibold text-neutral-900 dark:text-neutral-300",
 				className,
 			)}
 			{...rest}
@@ -115,7 +115,7 @@ export const SelectItem = forwardRef<SelectItemElement, SelectItemProps>(functio
 		<SelectPrimitive.Item
 			ref={forwardedRef}
 			className={cn(
-				"relative flex cursor-default select-none items-center rounded-sm py-1.5 pr-2 pl-8 text-sm font-medium outline-none focus:bg-neutral-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-neutral-700",
+				"relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm font-medium outline-none focus:bg-neutral-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-neutral-700",
 				className,
 			)}
 			{...rest}

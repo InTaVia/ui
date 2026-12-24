@@ -1,9 +1,16 @@
-import { type ComponentPropsWithoutRef } from "react";
+import {
+	type ComponentPropsWithoutRef,
+	type ForwardRefExoticComponent,
+	type JSX,
+	type RefAttributes,
+} from "react";
 import * as PanelPrimitive from "react-resizable-panels";
 
 import { cn } from "@/lib/cn";
 
-export const PanelGroup = PanelPrimitive.PanelGroup;
+export const PanelGroup: ForwardRefExoticComponent<
+	PanelPrimitive.PanelGroupProps & RefAttributes<PanelPrimitive.ImperativePanelGroupHandle>
+> = PanelPrimitive.PanelGroup;
 
 //
 

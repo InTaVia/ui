@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect, useState } from "react";
 
 import { Progress } from "@/progress";
@@ -15,10 +15,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
 	args: {},
 	render(args) {
-		// eslint-disable-next-line react-hooks/rules-of-hooks
 		const [progress, setProgress] = useState(10);
 
-		// eslint-disable-next-line react-hooks/rules-of-hooks
 		useEffect(() => {
 			const timer = setTimeout(() => {
 				setProgress(40);

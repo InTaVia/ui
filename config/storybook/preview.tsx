@@ -2,18 +2,16 @@ import "@fontsource/inter/variable-full.css";
 import "tailwindcss/tailwind.css";
 import "~/config/storybook/preview.css";
 
-import { type Decorator, type Parameters as StorybookParameters } from "@storybook/react";
-import { type GlobalTypes } from "@storybook/types";
+import { type Decorator, type Preview } from "@storybook/react-vite";
 
 import { Main } from "@/decorators/main.decorator";
 
 export const decorators: Array<Decorator> = [Main];
 
-export const globalTypes: GlobalTypes = {
+export const globalTypes: NonNullable<Preview["globalTypes"]> = {
 	colorScheme: {
 		name: "color-scheme",
 		description: "Toggle color scheme",
-		defaultValue: "light",
 		toolbar: {
 			icon: "mirror",
 			items: ["light", "dark"],
@@ -21,7 +19,11 @@ export const globalTypes: GlobalTypes = {
 	},
 };
 
-export const parameters: StorybookParameters = {
+export const initialGlobals = { colorScheme: "light" };
+
+export const tags = ["autodocs"];
+
+export const parameters: NonNullable<Preview["parameters"]> = {
 	actions: {
 		argTypesRegex: "^on[A-Z].*",
 	},

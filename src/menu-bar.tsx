@@ -1,10 +1,16 @@
 import * as MenuBarPrimitive from "@radix-ui/react-menubar";
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
-import { type ComponentPropsWithoutRef, type ElementRef, forwardRef } from "react";
+import {
+	type ComponentPropsWithoutRef,
+	type ElementRef,
+	type FC,
+	type JSX,
+	forwardRef,
+} from "react";
 
 import { cn } from "@/lib/cn";
 
-export const MenuBarMenu = MenuBarPrimitive.Menu;
+export const MenuBarMenu: FC<MenuBarPrimitive.MenubarMenuProps> = MenuBarPrimitive.Menu;
 
 //
 
@@ -60,7 +66,7 @@ export const MenuBarTrigger = forwardRef<MenuBarTriggerElement, MenuBarTriggerPr
 			<MenuBarPrimitive.Trigger
 				ref={forwardedRef}
 				className={cn(
-					"flex cursor-default select-none items-center rounded-[0.2rem] py-1.5 px-3 text-sm font-medium outline-none focus:bg-neutral-100 data-[state=open]:bg-neutral-100 dark:focus:bg-neutral-700 dark:data-[state=open]:bg-neutral-700",
+					"flex cursor-default select-none items-center rounded-[0.2rem] px-3 py-1.5 text-sm font-medium outline-none focus:bg-neutral-100 data-[state=open]:bg-neutral-100 dark:focus:bg-neutral-700 dark:data-[state=open]:bg-neutral-700",
 					className,
 				)}
 				{...rest}
@@ -86,7 +92,7 @@ export const MenuBarSubTrigger = forwardRef<MenuBarSubTriggerElement, MenuBarSub
 			<MenuBarPrimitive.SubTrigger
 				ref={forwardedRef}
 				className={cn(
-					"flex cursor-default select-none items-center rounded-sm py-1.5 px-2 text-sm font-medium outline-none focus:bg-neutral-100 data-[state=open]:bg-neutral-100 dark:focus:bg-neutral-700 dark:data-[state=open]:bg-neutral-700",
+					"flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm font-medium outline-none focus:bg-neutral-100 data-[state=open]:bg-neutral-100 dark:focus:bg-neutral-700 dark:data-[state=open]:bg-neutral-700",
 					inset === true && "pl-8",
 					className,
 				)}
@@ -171,7 +177,7 @@ export const MenuBarItem = forwardRef<MenuBarItemElement, MenuBarItemProps>(func
 		<MenuBarPrimitive.Item
 			ref={forwardedRef}
 			className={cn(
-				"relative flex cursor-default select-none items-center rounded-sm py-1.5 px-2 text-sm font-medium outline-none focus:bg-neutral-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-neutral-700",
+				"relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm font-medium outline-none focus:bg-neutral-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-neutral-700",
 				inset === true && "pl-8",
 				className,
 			)}

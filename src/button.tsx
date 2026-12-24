@@ -1,5 +1,5 @@
 import { type VariantProps, cva } from "class-variance-authority";
-import { type ComponentPropsWithoutRef, type ElementRef } from "react";
+import { type ComponentPropsWithoutRef, type ElementRef, type JSX } from "react";
 import { forwardRef } from "react";
 
 import { cn } from "@/lib/cn";
@@ -21,7 +21,7 @@ export const buttonVariants = cva(
 				link: "bg-transparent text-neutral-900 underline-offset-4 hover:bg-transparent hover:underline dark:bg-transparent dark:text-neutral-100 dark:hover:bg-transparent",
 			},
 			size: {
-				default: "h-10 py-2 px-4",
+				default: "h-10 px-4 py-2",
 				xs: "h-7 rounded-md px-2 text-xs",
 				sm: "h-9 rounded-md px-2",
 				lg: "h-11 rounded-md px-8",

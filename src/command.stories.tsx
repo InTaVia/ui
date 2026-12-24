@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
 	type LucideIcon,
 	ArrowUpCircleIcon,
@@ -118,13 +118,13 @@ export const CommandDropdownMenu: Story = {
 			"maintenance",
 		];
 
-		// eslint-disable-next-line react-hooks/rules-of-hooks, @typescript-eslint/no-non-null-assertion
+		// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
 		const [label, setLabel] = useState(labels[0]!);
-		// eslint-disable-next-line react-hooks/rules-of-hooks
+
 		const [open, setOpen] = useState(false);
 
 		return (
-			<div className="flex w-full flex-col items-start justify-between rounded-md border border-neutral-200 py-3 px-4 dark:border-neutral-700 sm:flex-row sm:items-center">
+			<div className="flex w-full flex-col items-start justify-between rounded-md border border-neutral-200 px-4 py-3 dark:border-neutral-700 sm:flex-row sm:items-center">
 				<p className="text-sm font-medium leading-none">
 					<span className="mr-2 rounded-lg bg-neutral-900 px-2 py-1 text-xs text-neutral-50 dark:bg-neutral-800 dark:text-neutral-100">
 						{label}
@@ -229,9 +229,8 @@ export const CommandPopover: Story = {
 			},
 		];
 
-		// eslint-disable-next-line react-hooks/rules-of-hooks
 		const [open, setOpen] = useState(false);
-		// eslint-disable-next-line react-hooks/rules-of-hooks
+
 		const [selectedStatus, setSelectedStatus] = useState<Status | null>(null);
 
 		return (
@@ -316,9 +315,8 @@ export const ComboBox: Story = {
 			},
 		];
 
-		// eslint-disable-next-line react-hooks/rules-of-hooks
 		const [open, setOpen] = useState(false);
-		// eslint-disable-next-line react-hooks/rules-of-hooks
+
 		const [value, setValue] = useState("");
 
 		return (

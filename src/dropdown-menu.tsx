@@ -1,6 +1,6 @@
 import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
-import { type ComponentPropsWithoutRef, type ElementRef, forwardRef } from "react";
+import { type ComponentPropsWithoutRef, type ElementRef, type JSX, forwardRef } from "react";
 
 import { cn } from "@/lib/cn";
 
@@ -45,7 +45,7 @@ export const DropdownMenuSubTrigger = forwardRef<
 		<DropdownMenuPrimitive.SubTrigger
 			ref={forwardedRef}
 			className={cn(
-				"flex cursor-default select-none items-center rounded-sm py-1.5 px-2 text-sm font-medium outline-none focus:bg-neutral-100 data-[state=open]:bg-neutral-100 dark:focus:bg-neutral-700 dark:data-[state=open]:bg-neutral-700",
+				"flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm font-medium outline-none focus:bg-neutral-100 data-[state=open]:bg-neutral-100 dark:focus:bg-neutral-700 dark:data-[state=open]:bg-neutral-700",
 				inset === true && "pl-8",
 				className,
 			)}
@@ -100,7 +100,7 @@ export const DropdownMenuContent = forwardRef<DropdownMenuContentElement, Dropdo
 				<DropdownMenuPrimitive.Content
 					ref={forwardedRef}
 					className={cn(
-						"z-50 min-w-[8rem] overflow-hidden rounded-md border border-neutral-100 bg-white p-1 text-neutral-700 shadow-md animate-in data-[side=right]:slide-in-from-left-2 data-[side=left]:slide-in-from-right-2 data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2 dark:border-neutral-800 dark:bg-neutral-800 dark:text-neutral-400",
+						"z-50 min-w-[8rem] overflow-hidden rounded-md border border-neutral-100 bg-white p-1 text-neutral-700 shadow-md animate-in data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 dark:border-neutral-800 dark:bg-neutral-800 dark:text-neutral-400",
 						className,
 					)}
 					sideOffset={sideOffset}
@@ -128,7 +128,7 @@ export const DropdownMenuItem = forwardRef<DropdownMenuItemElement, DropdownMenu
 			<DropdownMenuPrimitive.Item
 				ref={forwardedRef}
 				className={cn(
-					"relative flex cursor-default select-none items-center rounded-sm py-1.5 px-2 text-sm font-medium outline-none focus:bg-neutral-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-neutral-700",
+					"relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm font-medium outline-none focus:bg-neutral-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-neutral-700",
 					inset === true && "pl-8",
 					className,
 				)}

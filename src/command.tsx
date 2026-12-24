@@ -1,7 +1,7 @@
 import { type DialogProps } from "@radix-ui/react-dialog";
 import { Command as CommandPrimitive, useCommandState } from "cmdk";
 import { SearchIcon } from "lucide-react";
-import { type ComponentPropsWithoutRef, type ElementRef, forwardRef } from "react";
+import { type ComponentPropsWithoutRef, type ElementRef, type JSX, forwardRef } from "react";
 
 import { Dialog, DialogContent } from "@/dialog";
 import { cn } from "@/lib/cn";
@@ -130,7 +130,7 @@ export const CommandGroup = forwardRef<CommandGroupElement, CommandGroupProps>(
 			<CommandPrimitive.Group
 				ref={forwardedRef}
 				className={cn(
-					"overflow-hidden py-3 px-2 text-neutral-700 dark:text-neutral-400 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-sm [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-neutral-900 [&_[cmdk-group-heading]]:dark:text-neutral-300",
+					"overflow-hidden px-2 py-3 text-neutral-700 dark:text-neutral-400 [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:text-sm [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-neutral-900 [&_[cmdk-group-heading]]:dark:text-neutral-300",
 					className,
 				)}
 				{...rest}
@@ -177,7 +177,7 @@ export const CommandItem = forwardRef<CommandItemElement, CommandItemProps>(func
 		<CommandPrimitive.Item
 			ref={forwardedRef}
 			className={cn(
-				"relative flex cursor-default select-none items-center rounded-md py-1.5 px-2 text-sm font-medium outline-none aria-selected:bg-neutral-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:aria-selected:bg-neutral-700",
+				"relative flex cursor-default select-none items-center rounded-md px-2 py-1.5 text-sm font-medium outline-none aria-selected:bg-neutral-100 data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 dark:aria-selected:bg-neutral-700",
 				className,
 			)}
 			{...rest}

@@ -55,20 +55,19 @@ type ToastProps = ComponentPropsWithoutRef<typeof ToastPrimitive.Toast> &
 	VariantProps<typeof toastVariants>;
 type ToastElement = ElementRef<typeof ToastPrimitive.Toast>;
 
-export const Toast = forwardRef<ToastElement, ToastProps>(function Toast(
-	props,
-	forwardedRef,
-): JSX.Element {
-	const { className, variant, ...rest } = props;
+export const Toast = forwardRef<ToastElement, ToastProps>(
+	function Toast(props, forwardedRef): JSX.Element {
+		const { className, variant, ...rest } = props;
 
-	return (
-		<ToastPrimitive.Root
-			ref={forwardedRef}
-			className={cn(toastVariants({ variant }), className)}
-			{...rest}
-		/>
-	);
-});
+		return (
+			<ToastPrimitive.Root
+				ref={forwardedRef}
+				className={cn(toastVariants({ variant }), className)}
+				{...rest}
+			/>
+		);
+	},
+);
 
 Toast.displayName = ToastPrimitive.Root.displayName;
 
@@ -77,23 +76,22 @@ Toast.displayName = ToastPrimitive.Root.displayName;
 type ToastActionProps = ComponentPropsWithoutRef<typeof ToastPrimitive.ToastAction>;
 type ToastActionElement = ElementRef<typeof ToastPrimitive.ToastAction>;
 
-export const ToastAction = forwardRef<ToastActionElement, ToastActionProps>(function ToastAction(
-	props,
-	forwardedRef,
-): JSX.Element {
-	const { className, ...rest } = props;
+export const ToastAction = forwardRef<ToastActionElement, ToastActionProps>(
+	function ToastAction(props, forwardedRef): JSX.Element {
+		const { className, ...rest } = props;
 
-	return (
-		<ToastPrimitive.Action
-			ref={forwardedRef}
-			className={cn(
-				"inline-flex h-8 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-transparent px-3 text-sm font-medium transition-colors hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 group-[.destructive]:border-red-100 group-[.destructive]:hover:border-neutral-50 group-[.destructive]:hover:bg-red-100 group-[.destructive]:hover:text-red-600 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600 dark:border-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-700 dark:hover:text-neutral-100 dark:focus:ring-neutral-400 dark:focus:ring-offset-neutral-900 dark:data-[state=open]:bg-neutral-800",
-				className,
-			)}
-			{...rest}
-		/>
-	);
-});
+		return (
+			<ToastPrimitive.Action
+				ref={forwardedRef}
+				className={cn(
+					"inline-flex h-8 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-transparent px-3 text-sm font-medium transition-colors hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 group-[.destructive]:border-red-100 group-[.destructive]:hover:border-neutral-50 group-[.destructive]:hover:bg-red-100 group-[.destructive]:hover:text-red-600 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600 dark:border-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-700 dark:hover:text-neutral-100 dark:focus:ring-neutral-400 dark:focus:ring-offset-neutral-900 dark:data-[state=open]:bg-neutral-800",
+					className,
+				)}
+				{...rest}
+			/>
+		);
+	},
+);
 
 ToastAction.displayName = ToastPrimitive.Action.displayName;
 
@@ -102,26 +100,25 @@ ToastAction.displayName = ToastPrimitive.Action.displayName;
 type ToastCloseProps = ComponentPropsWithoutRef<typeof ToastPrimitive.ToastClose>;
 type ToastCloseElement = ElementRef<typeof ToastPrimitive.ToastClose>;
 
-export const ToastClose = forwardRef<ToastCloseElement, ToastCloseProps>(function ToastClose(
-	props,
-	forwardedRef,
-): JSX.Element {
-	const { className, ...rest } = props;
+export const ToastClose = forwardRef<ToastCloseElement, ToastCloseProps>(
+	function ToastClose(props, forwardedRef): JSX.Element {
+		const { className, ...rest } = props;
 
-	return (
-		<ToastPrimitive.Close
-			ref={forwardedRef}
-			className={cn(
-				"absolute right-2 top-2 rounded-md p-1 text-neutral-500 opacity-0 transition hover:text-neutral-900 focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100 group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600 dark:hover:text-neutral-50",
-				className,
-			)}
-			toast-close=""
-			{...rest}
-		>
-			<XIcon aria-hidden="true" className="h-4 w-4" />
-		</ToastPrimitive.Close>
-	);
-});
+		return (
+			<ToastPrimitive.Close
+				ref={forwardedRef}
+				className={cn(
+					"absolute right-2 top-2 rounded-md p-1 text-neutral-500 opacity-0 transition hover:text-neutral-900 focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100 group-[.destructive]:text-red-300 group-[.destructive]:hover:text-red-50 group-[.destructive]:focus:ring-red-400 group-[.destructive]:focus:ring-offset-red-600 dark:hover:text-neutral-50",
+					className,
+				)}
+				toast-close=""
+				{...rest}
+			>
+				<XIcon aria-hidden="true" className="h-4 w-4" />
+			</ToastPrimitive.Close>
+		);
+	},
+);
 
 ToastClose.displayName = ToastPrimitive.Close.displayName;
 
@@ -130,20 +127,19 @@ ToastClose.displayName = ToastPrimitive.Close.displayName;
 type ToastTitleProps = ComponentPropsWithoutRef<typeof ToastPrimitive.ToastTitle>;
 type ToastTitleElement = ElementRef<typeof ToastPrimitive.ToastTitle>;
 
-export const ToastTitle = forwardRef<ToastTitleElement, ToastTitleProps>(function ToastTitle(
-	props,
-	forwardedRef,
-): JSX.Element {
-	const { className, ...rest } = props;
+export const ToastTitle = forwardRef<ToastTitleElement, ToastTitleProps>(
+	function ToastTitle(props, forwardedRef): JSX.Element {
+		const { className, ...rest } = props;
 
-	return (
-		<ToastPrimitive.Title
-			ref={forwardedRef}
-			className={cn("text-sm font-semibold", className)}
-			{...rest}
-		/>
-	);
-});
+		return (
+			<ToastPrimitive.Title
+				ref={forwardedRef}
+				className={cn("text-sm font-semibold", className)}
+				{...rest}
+			/>
+		);
+	},
+);
 
 ToastTitle.displayName = ToastPrimitive.Title.displayName;
 

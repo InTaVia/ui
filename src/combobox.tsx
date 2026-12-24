@@ -101,7 +101,7 @@ ComboBoxTrigger.displayName = "ComboBoxTrigger";
 
 //
 
-type ComboBoxInputProps = Omit<ComboboxInputProps<"input", string>, "as">;
+type ComboBoxInputProps = Omit<ComboboxInputProps, "as">;
 type ComboBoxInputElement = ElementRef<"input">;
 
 export const ComboBoxInput = forwardRef<ComboBoxInputElement, ComboBoxInputProps>(
@@ -125,7 +125,7 @@ ComboBoxInput.displayName = "ComboBoxInput";
 
 //
 
-type ComboBoxButtonProps = Omit<ComboboxButtonProps<"button">, "as">;
+type ComboBoxButtonProps = Omit<ComboboxButtonProps, "as">;
 type ComboBoxButtonElement = ElementRef<"button">;
 
 export const ComboBoxButton = forwardRef<ComboBoxButtonElement, ComboBoxButtonProps>(
@@ -175,6 +175,7 @@ export const ComboBoxContent = forwardRef<ComboBoxContentElement, ComboBoxConten
 					/** Ensure border-box for `floating-ui` calculations. */
 					boxSizing: "border-box",
 					zIndex: 100,
+					// oxlint-disable-next-line unicorn/no-useless-spread -- Custom properties are not allowed in `CSSProperties`.
 					...{
 						"--radix-combobox-content-transform-origin": "var(--radix-popper-transform-origin)",
 						"--radix-combobox-content-available-width": "var(--radix-popper-available-width)",
@@ -211,7 +212,7 @@ ComboBoxContent.displayName = "ComboBoxContent";
 
 //
 
-type ComboBoxItemProps = Omit<ComboboxOptionProps<"li", string>, "as" | "children"> & {
+type ComboBoxItemProps = Omit<ComboboxOptionProps<"li">, "as" | "children"> & {
 	children: ReactNode;
 };
 type ComboBoxItemElement = ElementRef<"li">;

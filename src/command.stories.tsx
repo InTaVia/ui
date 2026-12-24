@@ -62,7 +62,7 @@ export const Default: Story = {
 		return (
 			<Command
 				{...args}
-				className="rounded-lg border border-neutral-100  shadow-md dark:border-neutral-800"
+				className="rounded-lg border border-neutral-100 shadow-md dark:border-neutral-800"
 			>
 				<CommandInput placeholder="Type a command or search..." />
 				<CommandList>
@@ -118,7 +118,6 @@ export const CommandDropdownMenu: Story = {
 			"maintenance",
 		];
 
-		// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
 		const [label, setLabel] = useState(labels[0]!);
 
 		const [open, setOpen] = useState(false);
@@ -331,7 +330,7 @@ export const ComboBox: Story = {
 						{value
 							? frameworks.find((framework) => {
 									return framework.value === value;
-							  })?.label
+								})?.label
 							: "Select framework..."}
 						<ChevronsUpDownIcon aria-hidden="true" className="ml-2 h-4 w-4 shrink-0 opacity-50" />
 					</Button>

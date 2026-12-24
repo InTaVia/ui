@@ -32,7 +32,6 @@ export const Default: Story = {
 			"Katelyn Rohan",
 		];
 
-		// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
 		const [selectedPerson, setSelectedPerson] = useState(people[0]!);
 
 		const [searchTerm, setSearchTerm] = useState("");
@@ -42,7 +41,7 @@ export const Default: Story = {
 				? people
 				: people.filter((person) => {
 						return person.toLowerCase().includes(searchTerm.toLowerCase());
-				  });
+					});
 
 		return (
 			<ComboBox value={selectedPerson} onValueChange={setSelectedPerson}>
@@ -79,7 +78,6 @@ export const DialogCombobox: Story = {
 			"Katelyn Rohan",
 		];
 
-		// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
 		const [selectedPerson, setSelectedPerson] = useState(people[0]!);
 
 		const [searchTerm, setSearchTerm] = useState("");
@@ -89,7 +87,7 @@ export const DialogCombobox: Story = {
 				? people
 				: people.filter((person) => {
 						return person.toLowerCase().includes(searchTerm.toLowerCase());
-				  });
+					});
 
 		return (
 			<Dialog>

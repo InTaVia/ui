@@ -14,7 +14,6 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
 	args: {
 		onValueChange(files) {
-			// eslint-disable-next-line no-console
 			console.log(files);
 		},
 	},

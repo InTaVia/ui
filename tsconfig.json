@@ -2,7 +2,6 @@
 	"$schema": "https://json.schemastore.org/tsconfig",
 	"extends": "@stefanprobst/tsconfig",
 	"compilerOptions": {
-		"baseUrl": ".",
 		"exactOptionalPropertyTypes": false,
 		"incremental": false,
 		"jsx": "react-jsx",
@@ -11,8 +10,9 @@
 		"paths": {
 			"@/*": ["./src/*"],
 			"~/*": ["./*"]
-		}
+		},
+		"types": ["vite/client"]
 	},
-	"include": ["./**/*.ts", "./**/*.tsx", "./**/*.config.cjs"],
+	"include": ["./**/*.ts", "./**/*.tsx", "./**/*.config.cjs", "./**/*.mts"],
 	"exclude": ["dist", "node_modules"]
 }

@@ -15,30 +15,29 @@ type FileInputProps = ComponentPropsWithoutRef<"input"> & {
 };
 type FileInputElement = ElementRef<"input">;
 
-export const FileInput = forwardRef<FileInputElement, FileInputProps>(function FileInput(
-	props,
-	forwardedRef,
-): JSX.Element {
-	const { children, className, onValueChange, ...rest } = props;
+export const FileInput = forwardRef<FileInputElement, FileInputProps>(
+	function FileInput(props, forwardedRef): JSX.Element {
+		const { children, className, onValueChange, ...rest } = props;
 
-	function onChange(event: ChangeEvent<HTMLInputElement>) {
-		props.onChange?.(event);
-		onValueChange?.(event.currentTarget.files);
-	}
+		function onChange(event: ChangeEvent<HTMLInputElement>) {
+			props.onChange?.(event);
+			onValueChange?.(event.currentTarget.files);
+		}
 
-	return (
-		<label className={cn("inline-flex items-center gap-2", className)}>
-			<input
-				ref={forwardedRef}
-				className="peer sr-only"
-				{...rest}
-				onChange={onChange}
-				type="file"
-			/>
-			{children}
-		</label>
-	);
-});
+		return (
+			<label className={cn("inline-flex items-center gap-2", className)}>
+				<input
+					ref={forwardedRef}
+					className="peer sr-only"
+					{...rest}
+					onChange={onChange}
+					type="file"
+				/>
+				{children}
+			</label>
+		);
+	},
+);
 
 FileInput.displayName = "FileInput";
 

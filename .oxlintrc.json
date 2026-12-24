@@ -1,0 +1,40 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y", "import", "promise"],
+	"categories": {
+		"correctness": "error",
+		"suspicious": "error"
+	},
+	"options": {
+		"typeAware": true,
+		"reportUnusedDisableDirectives": "error"
+	},
+	"env": {
+		"browser": true,
+		"es2021": true
+	},
+	"rules": {
+		"eslint/no-shadow": "off",
+		"eslint/no-underscore-dangle": "off",
+		"import/no-unassigned-import": [
+			"error",
+			{
+				"allow": ["**/*.css"]
+			}
+		],
+		"jsx-a11y/prefer-tag-over-role": "off",
+		"react/react-in-jsx-scope": "off",
+		"typescript/consistent-return": "off",
+		"typescript/no-unsafe-type-assertion": "off"
+	},
+	"ignorePatterns": ["dist", "storybook-static"],
+	"overrides": [
+		{
+			"files": ["*.stories.tsx"],
+			"rules": {
+				"jsx-a11y/no-autofocus": "off",
+				"jsx-a11y/role-has-required-aria-props": "off"
+			}
+		}
+	]
+}

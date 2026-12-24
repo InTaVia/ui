@@ -121,20 +121,19 @@ DialogFooter.displayName = "DialogFooter";
 type DialogTitleProps = ComponentPropsWithoutRef<typeof DialogPrimitive.Title>;
 type DialogTitleElement = ElementRef<typeof DialogPrimitive.Title>;
 
-export const DialogTitle = forwardRef<DialogTitleElement, DialogTitleProps>(function DialogTitle(
-	props,
-	forwardedRef,
-): JSX.Element {
-	const { className, ...rest } = props;
+export const DialogTitle = forwardRef<DialogTitleElement, DialogTitleProps>(
+	function DialogTitle(props, forwardedRef): JSX.Element {
+		const { className, ...rest } = props;
 
-	return (
-		<DialogPrimitive.Title
-			ref={forwardedRef}
-			className={cn("text-lg font-semibold text-neutral-900 dark:text-neutral-50", className)}
-			{...rest}
-		/>
-	);
-});
+		return (
+			<DialogPrimitive.Title
+				ref={forwardedRef}
+				className={cn("text-lg font-semibold text-neutral-900 dark:text-neutral-50", className)}
+				{...rest}
+			/>
+		);
+	},
+);
 
 DialogTitle.displayName = DialogPrimitive.Title.displayName;
 

@@ -1,5 +1,18 @@
 # @intavia/ui
 
+## 0.3.0
+
+### Minor Changes
+
+- [#31](https://github.com/InTaVia/ui/pull/31)
+  [`789c6a8`](https://github.com/InTaVia/ui/commit/789c6a8befa95c65e3e2f1434f84f4c9fe3ad31b) Thanks
+  [@stefanprobst](https://github.com/stefanprobst)! - Support React 19, and update all dependencies.
+
+  - `react-dom` is now an explicit peer dependency.
+  - The tailwind preset no longer includes `@tailwindcss/line-clamp`, because `line-clamp-*`
+    utilities are built into `tailwindcss` since v3.3.
+  - `ComboBox` only emits `null` when the input is cleared if `nullable` is set, same as before.
+
 ## 0.2.2
 
 ### Patch Changes

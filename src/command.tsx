@@ -9,23 +9,22 @@ import { cn } from "@/lib/cn";
 type CommandProps = ComponentPropsWithoutRef<typeof CommandPrimitive>;
 type CommandElement = ElementRef<typeof CommandPrimitive>;
 
-export const Command = forwardRef<CommandElement, CommandProps>(function Command(
-	props,
-	forwardedRef,
-): JSX.Element {
-	const { className, ...rest } = props;
+export const Command = forwardRef<CommandElement, CommandProps>(
+	function Command(props, forwardedRef): JSX.Element {
+		const { className, ...rest } = props;
 
-	return (
-		<CommandPrimitive
-			ref={forwardedRef}
-			className={cn(
-				"flex h-full w-full flex-col overflow-hidden rounded-lg bg-white dark:bg-neutral-800",
-				className,
-			)}
-			{...rest}
-		/>
-	);
-});
+		return (
+			<CommandPrimitive
+				ref={forwardedRef}
+				className={cn(
+					"flex h-full w-full flex-col overflow-hidden rounded-lg bg-white dark:bg-neutral-800",
+					className,
+				)}
+				{...rest}
+			/>
+		);
+	},
+);
 
 Command.displayName = CommandPrimitive.displayName;
 
@@ -59,7 +58,6 @@ export const CommandInput = forwardRef<CommandInputElement, CommandInputProps>(
 		return (
 			<div
 				className="flex items-center border-b border-b-neutral-100 px-4 dark:border-b-neutral-700"
-				// eslint-disable-next-line react/no-unknown-property
 				cmdk-input-wrapper=""
 			>
 				<SearchIcon aria-hidden="true" className="mr-2 h-4 w-4 shrink-0 opacity-50" />
@@ -83,20 +81,19 @@ CommandInput.displayName = CommandPrimitive.Input.displayName;
 type CommandListProps = ComponentPropsWithoutRef<typeof CommandPrimitive.List>;
 type CommandListElement = ElementRef<typeof CommandPrimitive.List>;
 
-export const CommandList = forwardRef<CommandListElement, CommandListProps>(function CommandList(
-	props,
-	forwardedRef,
-): JSX.Element {
-	const { className, ...rest } = props;
+export const CommandList = forwardRef<CommandListElement, CommandListProps>(
+	function CommandList(props, forwardedRef): JSX.Element {
+		const { className, ...rest } = props;
 
-	return (
-		<CommandPrimitive.List
-			ref={forwardedRef}
-			className={cn("max-h-[300px] overflow-y-auto overflow-x-hidden", className)}
-			{...rest}
-		/>
-	);
-});
+		return (
+			<CommandPrimitive.List
+				ref={forwardedRef}
+				className={cn("max-h-[300px] overflow-y-auto overflow-x-hidden", className)}
+				{...rest}
+			/>
+		);
+	},
+);
 
 CommandList.displayName = CommandPrimitive.List.displayName;
 
@@ -167,23 +164,22 @@ CommandSeparator.displayName = CommandPrimitive.Separator.displayName;
 type CommandItemProps = ComponentPropsWithoutRef<typeof CommandPrimitive.Item>;
 type CommandItemElement = ElementRef<typeof CommandPrimitive.Item>;
 
-export const CommandItem = forwardRef<CommandItemElement, CommandItemProps>(function CommandItem(
-	props,
-	forwardedRef,
-): JSX.Element {
-	const { className, ...rest } = props;
+export const CommandItem = forwardRef<CommandItemElement, CommandItemProps>(
+	function CommandItem(props, forwardedRef): JSX.Element {
+		const { className, ...rest } = props;
 
-	return (
-		<CommandPrimitive.Item
-			ref={forwardedRef}
-			className={cn(
-				"relative flex cursor-default select-none items-center rounded-md px-2 py-1.5 text-sm font-medium outline-none aria-selected:bg-neutral-100 data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 dark:aria-selected:bg-neutral-700",
-				className,
-			)}
-			{...rest}
-		/>
-	);
-});
+		return (
+			<CommandPrimitive.Item
+				ref={forwardedRef}
+				className={cn(
+					"relative flex cursor-default select-none items-center rounded-md px-2 py-1.5 text-sm font-medium outline-none aria-selected:bg-neutral-100 data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 dark:aria-selected:bg-neutral-700",
+					className,
+				)}
+				{...rest}
+			/>
+		);
+	},
+);
 
 CommandItem.displayName = CommandPrimitive.Item.displayName;
 

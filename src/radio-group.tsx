@@ -7,20 +7,19 @@ import { cn } from "@/lib/cn";
 type RadioGroupProps = ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Root>;
 type RadioGroupElement = ElementRef<typeof RadioGroupPrimitive.Root>;
 
-export const RadioGroup = forwardRef<RadioGroupElement, RadioGroupProps>(function RadioGroup(
-	props,
-	forwardedRef,
-): JSX.Element {
-	const { className, ...rest } = props;
+export const RadioGroup = forwardRef<RadioGroupElement, RadioGroupProps>(
+	function RadioGroup(props, forwardedRef): JSX.Element {
+		const { className, ...rest } = props;
 
-	return (
-		<RadioGroupPrimitive.Root
-			ref={forwardedRef}
-			className={cn("grid gap-2", className)}
-			{...rest}
-		/>
-	);
-});
+		return (
+			<RadioGroupPrimitive.Root
+				ref={forwardedRef}
+				className={cn("grid gap-2", className)}
+				{...rest}
+			/>
+		);
+	},
+);
 
 RadioGroup.displayName = RadioGroupPrimitive.Root.displayName;
 

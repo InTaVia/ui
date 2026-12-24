@@ -17,21 +17,21 @@
 	"packageManager": "pnpm@10.34.10",
 	"sideEffects": false,
 	"scripts": {
-		"build": "tsup ./src/index.tsx && cp ./src/tailwind-preset/* ./dist/",
+		"build": "tsdown",
 		"changeset:add": "changeset add",
 		"changeset:status": "changeset status --verbose",
 		"ci:release": "pnpm run build && changeset publish",
-		"format:check": "prettier . --cache --check --ignore-path .gitignore",
-		"format:fix": "pnpm run format:check --write",
+		"format:check": "oxfmt --check",
+		"format:fix": "oxfmt",
 		"lint:check": "pnpm run \"/lint:.*?:check/\"",
 		"lint:fix": "pnpm run \"/lint:.*?:fix/\"",
-		"lint:code:check": "eslint . --cache --ignore-path .gitignore",
-		"lint:code:fix": "pnpm run lint:code:check --fix",
+		"lint:code:check": "oxlint",
+		"lint:code:fix": "oxlint --fix",
 		"lint:styles:check": "stylelint \"**/*.css\" --allow-empty-input --cache --ignore-path .gitignore",
 		"lint:styles:fix": "pnpm run lint:styles:check --fix",
 		"prepare": "run-s setup",
 		"prepublishOnly": "pnpm run build",
-		"setup": "simple-git-hooks || exit 0",
+		"setup": "lefthook install || exit 0",
 		"stories:build": "storybook build --config-dir ./config/storybook/",
 		"stories:dev": "storybook dev --config-dir ./config/storybook/ --no-open --port 6006",
 		"test": "exit 0",
@@ -83,13 +83,7 @@
 	"devDependencies": {
 		"@changesets/changelog-github": "^2.0.1",
 		"@changesets/cli": "^3.2.0",
-		"@commitlint/cli": "^17.4.4",
 		"@fontsource/inter": "^4.5.15",
-		"@stefanprobst/commitlint-config": "^1.0.3",
-		"@stefanprobst/eslint-config": "1.0.10",
-		"@stefanprobst/eslint-config-react": "1.0.4",
-		"@stefanprobst/eslint-config-storybook": "1.0.1",
-		"@stefanprobst/prettier-config": "^3.0.0",
 		"@stefanprobst/stylelint-config": "^3.0.1",
 		"@stefanprobst/tsconfig": "^2.2.2",
 		"@storybook/addon-a11y": "^11.1.0",
@@ -99,23 +93,21 @@
 		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
 		"autoprefixer": "^10.4.13",
-		"eslint": "^8.34.0",
-		"eslint-plugin-tailwindcss": "3.9.0",
-		"lint-staged": "^13.1.2",
+		"lefthook": "^2.3.3",
 		"npm-run-all": "^4.1.5",
+		"oxfmt": "^0.84.0",
+		"oxlint": "^1.99.0",
+		"oxlint-tsgolint": "^7.1.2000",
 		"postcss": "^8.4.21",
 		"postcss-custom-media": "^9.1.2",
 		"postcss-nesting": "^11.2.1",
-		"prettier": "^2.8.4",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
-		"simple-git-hooks": "^2.8.1",
 		"storybook": "^11.1.0",
 		"stylelint": "^15.2.0",
-		"tsup": "^8.5.1",
-		"typescript": "~5.9.3",
-		"vite": "^8.4.6",
-		"vite-tsconfig-paths": "^6.1.1"
+		"tsdown": "^0.23.12",
+		"typescript": "~7.1.2",
+		"vite": "^8.4.6"
 	},
 	"browserslist": {
 		"development": [
@@ -129,47 +121,6 @@
 			"not op_mini all"
 		]
 	},
-	"commitlint": {
-		"extends": "@stefanprobst/commitlint-config"
-	},
-	"eslintConfig": {
-		"extends": [
-			"@stefanprobst/eslint-config",
-			"@stefanprobst/eslint-config-react",
-			"@stefanprobst/eslint-config-storybook",
-			"plugin:eslint-plugin-tailwindcss/recommended"
-		],
-		"settings": {
-			"tailwindcss": {
-				"callees": [
-					"cn",
-					"cva"
-				],
-				"config": "./tailwind.config.cjs"
-			}
-		},
-		"overrides": [
-			{
-				"files": [
-					"*.decorator.tsx"
-				],
-				"rules": {
-					"react/function-component-definition": "off"
-				}
-			}
-		]
-	},
-	"lint-staged": {
-		"*.@(cjs|mjs|ts|tsx)": [
-			"eslint --cache --fix",
-			"prettier --cache --write"
-		],
-		"*.css": [
-			"stylelint --cache --fix",
-			"prettier --cache --write"
-		],
-		"*.!(cjs|css|mjs|ts|tsx)": "prettier --cache --ignore-unknown --write"
-	},
 	"postcss": {
 		"plugins": {
 			"postcss-custom-media": {},
@@ -178,24 +129,7 @@
 			"autoprefixer": {}
 		}
 	},
-	"prettier": "@stefanprobst/prettier-config",
-	"simple-git-hooks": {
-		"commit-msg": "pnpm exec commitlint --edit",
-		"pre-commit": "pnpm exec lint-staged",
-		"pre-push": "pnpm run validate"
-	},
 	"stylelint": {
 		"extends": "@stefanprobst/stylelint-config"
-	},
-	"tsup": {
-		"clean": true,
-		"dts": true,
-		"format": [
-			"cjs",
-			"esm"
-		],
-		"minify": true,
-		"sourcemap": true,
-		"treeshake": true
 	}
 }

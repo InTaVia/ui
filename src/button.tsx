@@ -39,20 +39,19 @@ export const buttonVariants = cva(
 type ButtonProps = ComponentPropsWithoutRef<"button"> & VariantProps<typeof buttonVariants>;
 type ButtonElement = ElementRef<"button">;
 
-export const Button = forwardRef<ButtonElement, ButtonProps>(function Button(
-	props,
-	forwardedRef,
-): JSX.Element {
-	const { className, size, type = "button", variant, ...rest } = props;
+export const Button = forwardRef<ButtonElement, ButtonProps>(
+	function Button(props, forwardedRef): JSX.Element {
+		const { className, size, type = "button", variant, ...rest } = props;
 
-	return (
-		<button
-			ref={forwardedRef}
-			className={cn(buttonVariants({ className, size, variant }))}
-			type={type}
-			{...rest}
-		/>
-	);
-});
+		return (
+			<button
+				ref={forwardedRef}
+				className={cn(buttonVariants({ className, size, variant }))}
+				type={type}
+				{...rest}
+			/>
+		);
+	},
+);
 
 Button.displayName = "Button";

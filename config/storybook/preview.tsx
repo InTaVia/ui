@@ -1,7 +1,6 @@
 import "@fontsource/inter/variable-full.css";
 import "tailwindcss/tailwind.css";
 import "~/config/storybook/preview.css";
-
 import { type Decorator, type Preview } from "@storybook/react-vite";
 
 import { Main } from "@/decorators/main.decorator";

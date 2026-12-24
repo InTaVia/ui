@@ -6,20 +6,19 @@ import { cn } from "@/lib/cn";
 type AvatarProps = ComponentPropsWithoutRef<typeof AvatarPrimitive.Root>;
 type AvatarElement = ElementRef<typeof AvatarPrimitive.Root>;
 
-export const Avatar = forwardRef<AvatarElement, AvatarProps>(function Avatar(
-	props,
-	forwardedRef,
-): JSX.Element {
-	const { className, ...rest } = props;
+export const Avatar = forwardRef<AvatarElement, AvatarProps>(
+	function Avatar(props, forwardedRef): JSX.Element {
+		const { className, ...rest } = props;
 
-	return (
-		<AvatarPrimitive.Root
-			ref={forwardedRef}
-			className={cn("relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full", className)}
-			{...rest}
-		/>
-	);
-});
+		return (
+			<AvatarPrimitive.Root
+				ref={forwardedRef}
+				className={cn("relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full", className)}
+				{...rest}
+			/>
+		);
+	},
+);
 
 Avatar.displayName = AvatarPrimitive.Root.displayName;
 
@@ -28,20 +27,19 @@ Avatar.displayName = AvatarPrimitive.Root.displayName;
 type AvatarImageProps = ComponentPropsWithoutRef<typeof AvatarPrimitive.Image>;
 type AvatarImageElement = ElementRef<typeof AvatarPrimitive.Image>;
 
-export const AvatarImage = forwardRef<AvatarImageElement, AvatarImageProps>(function AvatarImage(
-	props,
-	forwardedRef,
-): JSX.Element {
-	const { className, ...rest } = props;
+export const AvatarImage = forwardRef<AvatarImageElement, AvatarImageProps>(
+	function AvatarImage(props, forwardedRef): JSX.Element {
+		const { className, ...rest } = props;
 
-	return (
-		<AvatarPrimitive.Image
-			ref={forwardedRef}
-			className={cn("aspect-square h-full w-full", className)}
-			{...rest}
-		/>
-	);
-});
+		return (
+			<AvatarPrimitive.Image
+				ref={forwardedRef}
+				className={cn("aspect-square h-full w-full", className)}
+				{...rest}
+			/>
+		);
+	},
+);
 
 AvatarImage.displayName = AvatarPrimitive.Image.displayName;
 

@@ -80,23 +80,22 @@ SelectContent.displayName = SelectPrimitive.Content.displayName;
 type SelectLabelProps = ComponentPropsWithoutRef<typeof SelectPrimitive.Label>;
 type SelectLabelElement = ElementRef<typeof SelectPrimitive.Label>;
 
-export const SelectLabel = forwardRef<SelectLabelElement, SelectLabelProps>(function SelectLabel(
-	props,
-	forwardedRef,
-): JSX.Element {
-	const { className, ...rest } = props;
+export const SelectLabel = forwardRef<SelectLabelElement, SelectLabelProps>(
+	function SelectLabel(props, forwardedRef): JSX.Element {
+		const { className, ...rest } = props;
 
-	return (
-		<SelectPrimitive.Label
-			ref={forwardedRef}
-			className={cn(
-				"py-1.5 pl-8 pr-2 text-sm font-semibold text-neutral-900 dark:text-neutral-300",
-				className,
-			)}
-			{...rest}
-		/>
-	);
-});
+		return (
+			<SelectPrimitive.Label
+				ref={forwardedRef}
+				className={cn(
+					"py-1.5 pl-8 pr-2 text-sm font-semibold text-neutral-900 dark:text-neutral-300",
+					className,
+				)}
+				{...rest}
+			/>
+		);
+	},
+);
 
 SelectLabel.displayName = SelectPrimitive.Label.displayName;
 
@@ -105,31 +104,30 @@ SelectLabel.displayName = SelectPrimitive.Label.displayName;
 type SelectItemProps = ComponentPropsWithoutRef<typeof SelectPrimitive.Item>;
 type SelectItemElement = ElementRef<typeof SelectPrimitive.Item>;
 
-export const SelectItem = forwardRef<SelectItemElement, SelectItemProps>(function SelectItem(
-	props,
-	forwardedRef,
-): JSX.Element {
-	const { children, className, ...rest } = props;
+export const SelectItem = forwardRef<SelectItemElement, SelectItemProps>(
+	function SelectItem(props, forwardedRef): JSX.Element {
+		const { children, className, ...rest } = props;
 
-	return (
-		<SelectPrimitive.Item
-			ref={forwardedRef}
-			className={cn(
-				"relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm font-medium outline-none focus:bg-neutral-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-neutral-700",
-				className,
-			)}
-			{...rest}
-		>
-			<span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
-				<SelectPrimitive.ItemIndicator>
-					<CheckIcon aria-hidden="true" className="h-4 w-4" />
-				</SelectPrimitive.ItemIndicator>
-			</span>
+		return (
+			<SelectPrimitive.Item
+				ref={forwardedRef}
+				className={cn(
+					"relative flex cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm font-medium outline-none focus:bg-neutral-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-neutral-700",
+					className,
+				)}
+				{...rest}
+			>
+				<span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
+					<SelectPrimitive.ItemIndicator>
+						<CheckIcon aria-hidden="true" className="h-4 w-4" />
+					</SelectPrimitive.ItemIndicator>
+				</span>
 
-			<SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
-		</SelectPrimitive.Item>
-	);
-});
+				<SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+			</SelectPrimitive.Item>
+		);
+	},
+);
 
 SelectItem.displayName = SelectPrimitive.Item.displayName;
 

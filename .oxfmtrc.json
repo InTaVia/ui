@@ -1,0 +1,21 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"printWidth": 100,
+	"proseWrap": "always",
+	"useTabs": true,
+	"sortPackageJson": false,
+	"sortImports": true,
+	"sortTailwindcss": {
+		"config": "./tailwind.config.cjs",
+		"functions": ["cn", "cva"]
+	},
+	"ignorePatterns": ["pnpm-lock.yaml", "config/storybook/storybook.lock"],
+	"overrides": [
+		{
+			"files": [".changeset/*.md"],
+			"options": {
+				"proseWrap": "never"
+			}
+		}
+	]
+}

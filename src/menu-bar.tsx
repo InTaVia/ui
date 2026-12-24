@@ -33,23 +33,22 @@ export const MenuBarRadioGroup = MenuBarPrimitive.RadioGroup;
 type MenuBarProps = ComponentPropsWithoutRef<typeof MenuBarPrimitive.Root>;
 type MenuBarElement = ElementRef<typeof MenuBarPrimitive.Root>;
 
-export const MenuBar = forwardRef<MenuBarElement, MenuBarProps>(function MenuBar(
-	props,
-	forwardedRef,
-): JSX.Element {
-	const { className, ...rest } = props;
+export const MenuBar = forwardRef<MenuBarElement, MenuBarProps>(
+	function MenuBar(props, forwardedRef): JSX.Element {
+		const { className, ...rest } = props;
 
-	return (
-		<MenuBarPrimitive.Root
-			ref={forwardedRef}
-			className={cn(
-				"flex h-10 items-center gap-x-1 rounded-md border border-neutral-300 bg-white p-1 dark:border-neutral-700 dark:bg-neutral-800",
-				className,
-			)}
-			{...rest}
-		/>
-	);
-});
+		return (
+			<MenuBarPrimitive.Root
+				ref={forwardedRef}
+				className={cn(
+					"flex h-10 items-center gap-x-1 rounded-md border border-neutral-300 bg-white p-1 dark:border-neutral-700 dark:bg-neutral-800",
+					className,
+				)}
+				{...rest}
+			/>
+		);
+	},
+);
 
 MenuBar.displayName = MenuBarPrimitive.Root.displayName;
 
@@ -167,24 +166,23 @@ type MenuBarItemProps = ComponentPropsWithoutRef<typeof MenuBarPrimitive.Item> &
 };
 type MenuBarItemElement = ElementRef<typeof MenuBarPrimitive.Item>;
 
-export const MenuBarItem = forwardRef<MenuBarItemElement, MenuBarItemProps>(function MenuBarItem(
-	props,
-	forwardedRef,
-): JSX.Element {
-	const { className, inset, ...rest } = props;
+export const MenuBarItem = forwardRef<MenuBarItemElement, MenuBarItemProps>(
+	function MenuBarItem(props, forwardedRef): JSX.Element {
+		const { className, inset, ...rest } = props;
 
-	return (
-		<MenuBarPrimitive.Item
-			ref={forwardedRef}
-			className={cn(
-				"relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm font-medium outline-none focus:bg-neutral-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-neutral-700",
-				inset === true && "pl-8",
-				className,
-			)}
-			{...rest}
-		/>
-	);
-});
+		return (
+			<MenuBarPrimitive.Item
+				ref={forwardedRef}
+				className={cn(
+					"relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm font-medium outline-none focus:bg-neutral-100 data-[disabled]:pointer-events-none data-[disabled]:opacity-50 dark:focus:bg-neutral-700",
+					inset === true && "pl-8",
+					className,
+				)}
+				{...rest}
+			/>
+		);
+	},
+);
 
 MenuBarItem.displayName = MenuBarPrimitive.Item.displayName;
 
